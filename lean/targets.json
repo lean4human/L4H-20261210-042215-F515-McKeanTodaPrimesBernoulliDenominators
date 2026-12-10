@@ -24,6 +24,30 @@
           "value": "该猜想考察伯努利数的分母能否控制乘法下 Toda 素数集合的变化。McKean 将这两款断言与 Toda 素数个数的下界联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The finset range contains p=4n+1. The minimum condition checks only k<4a with k positive and even. At m=1 the first-clause conclusion is reflexive and the second-clause antecedent is false.",
+        "correspondence": {
+          "conclusion": "The first assertion requires T(am)=T(a). The second requires t(am)≥t(a). The registered proposition is their conjunction.",
+          "correspondence": "Because 4a is positive and even, excluding earlier positive even indices with D_k=D_{4a} expresses F(D_{4a})=4a exactly. The inequality t(am)≥t(a) is written t a ≤ t (a * m) in Lean.",
+          "definitions": "T(n) filters odd prime p with p−1 dividing 4n and a coprime quotient. t(n) is its cardinality, D_k is the reduced Bernoulli denominator, and F(d) is the least positive even index with denominator d.",
+          "hypotheses": "Both assertions range over positive a and m. The first assumes the least index 4a and equal denominators. The second assumes changed denominators. Both fix d by the denominator at 4a.",
+          "reviewer": "site-review-8u21QXzAh-WjpL5M7upHx6pUNMwpQZS8MuC22k7QdF4",
+          "scope": "McKean posed both general clauses in the original conjecture. The fixed later TrureTuring theorem is a disproof of this conjunction and is attributed as a subsequent solution.",
+          "source_statement": "Stephen McKean, Toda primes, arXiv:2511.19744v1, 24 November 2025, §5.1, Conjecture 5.6(i)–(ii), printed and PDF page 8. Definition 1.1 is on page 1 and Notation 5.5 directly precedes the conjecture."
+        },
+        "dependencies": "Target.lean imports Mathlib for natural arithmetic, primality, finsets and rational Bernoulli numbers. Solution.lean uses the fixed external declaration.",
+        "domains": "Definition 1.1 gives the Toda-prime definition for integer inputs. In the positive even Bernoulli index context of Notation 5.5, the inputs of T and t in the conjecture are positive. Lean uses guarded naturals.",
+        "evidence": {
+          "audit_sha256": "634bfbe91e5d2a51829e5905ddb7e8452e60090fafc0646aaff3fcb895a6a0db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab2e6cb5e635b9fad62ec7cd5428e0454b95ce9ea957b8e542b43c33da01e353"
+        },
+        "nonvacuity": "The fixed first refutation uses a=23 and m=47 with both first-clause premises. McKean’s tightness example a=5 and m=11 gives an instance of the second-clause premise.",
+        "preparer": "site-publication-7b0c2ffedc4fbab643515ec951608ca1c074d3e7",
+        "reviewer": "site-review-8u21QXzAh-WjpL5M7upHx6pUNMwpQZS8MuC22k7QdF4",
+        "source_sha256": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6",
+        "target_digest": "b0e23d1b71382c8b45c75ac6240b09ec5bbc0afe09e617741020efcef0000860"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "7b0c2ffedc4fbab643515ec951608ca1c074d3e7",
         "sha256": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b0e23d1b71382c8b45c75ac6240b09ec5bbc0afe09e617741020efcef0000860"
     }
   }

@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "(i) If $F(d)=4a$ and $D_{4am}=D_{4a}$, then $T(am)=T(a)$.",
+      "id": "5.6-i",
+      "lean_fragment": "def McKeanTodaPrimes.clauseI : Prop := ∀ a m : ℕ, 0 < a → 0 < m →\n  (∀ k, 0 < k → Even k → k < 4 * a →\n    McKeanTodaPrimes.bernDen k ≠ McKeanTodaPrimes.bernDen (4 * a)) →\n  McKeanTodaPrimes.bernDen (4 * a * m) = McKeanTodaPrimes.bernDen (4 * a) →\n  McKeanTodaPrimes.todaPrimes (a * m) = McKeanTodaPrimes.todaPrimes a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(ii) If $D_{4am}\\ne D_{4a}=d$, then $t(am)\\ge t(a)$.",
+      "id": "5.6-ii",
+      "lean_fragment": "def McKeanTodaPrimes.clauseII : Prop := ∀ a m : ℕ, 0 < a → 0 < m →\n  McKeanTodaPrimes.bernDen (4 * a * m) ≠ McKeanTodaPrimes.bernDen (4 * a) →\n  McKeanTodaPrimes.t a ≤ McKeanTodaPrimes.t (a * m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b0c2ffedc4fbab643515ec951608ca1c074d3e7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both universal assertions of Conjecture 5.6. It expresses the first occurrence of a denominator by exclusion of earlier positive even indices and uses finite sets for the Toda primes and their counts.",
+      "credit": "Stephen McKean posed both assertions in Toda primes, arXiv:2511.19744v1, §5.1, p. 8. The later fixed TrureTuring declarations give separate refutations and a refutation of their conjunction.",
+      "motivation": "The same divisibility test relates Toda primes to prime factors of Bernoulli denominators. The conjecture asks how far denominator information controls Toda-prime sets and their sizes under multiplication.",
+      "statement": "For a positive integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$, and put $t(n)=|T(n)|$. For each positive even integer $k$, let $D_k$ be the denominator of the Bernoulli number $B_k$ in lowest terms. For a value $d$ attained by these denominators, put\n$$\nF(d)=\\min\\{k>0 : k\\text{ is even and }D_k=d\\}.\n$$\n\nThe conjecture asserts both of the following for all positive integers $a,m$ and every such $d$.\n\n(i) If $F(d)=4a$ and $D_{4am}=D_{4a}$, then $T(am)=T(a)$.\n\n(ii) If $D_{4am}\\ne D_{4a}=d$, then $t(am)\\ge t(a)$.",
+      "title": "McKean’s Conjecture 5.6 on Toda primes and Bernoulli denominators"
+    },
+    "zh": {
+      "contribution": "Lean 将猜想 5.6 的两款全称断言写成合取，用排除更小正偶数指标表达分母的首次出现，并用有限集及其基数表示 Toda 素数集合及数量。",
+      "credit": "Stephen McKean 在《Toda primes》arXiv:2511.19744v1 第 5.1 节第 8 页提出两款断言。后续固定版本的 TrureTuring 声明分别否证两款，并否证两款的合取。",
+      "motivation": "Toda 素数与伯努利数分母的素因子共享一个整除条件。猜想问这些分母能否控制乘法下 Toda 素数集合及其基数的变化。",
+      "statement": "对正整数 $n$，记 $T(n)$ 为满足 $p-1\\mid 4n$ 且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$ 的奇素数 $p$ 的集合，令 $t(n)=|T(n)|$。对每个正偶数 $k$，记 $D_k$ 为伯努利数 $B_k$ 写成最简分数时的分母。对这些分母中出现的值 $d$，定义\n$$\nF(d)=\\min\\{k>0 \\mid k\\text{ 为偶数且 }D_k=d\\}.\n$$\n\n猜想断言，对任意正整数 $a,m$ 及任意这样的 $d$，以下两款都成立。\n\n(i) 若 $F(d)=4a$ 且 $D_{4am}=D_{4a}$，则 $T(am)=T(a)$。\n\n(ii) 若 $D_{4am}\\ne D_{4a}=d$，则 $t(am)\\ge t(a)$。",
+      "title": "Toda 素数与伯努利数分母的 McKean 猜想 5.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042215-F515-McKeanTodaPrimesBernoulliDenominators",
+  "review_scope": {
+    "boundary_cases": "The finset range contains p=4n+1. The minimum condition checks only k<4a with k positive and even. At m=1 the first-clause conclusion is reflexive and the second-clause antecedent is false.",
+    "correspondence": {
+      "conclusion": "The first assertion requires T(am)=T(a). The second requires t(am)≥t(a). The registered proposition is their conjunction.",
+      "correspondence": "Because 4a is positive and even, excluding earlier positive even indices with D_k=D_{4a} expresses F(D_{4a})=4a exactly. The inequality t(am)≥t(a) is written t a ≤ t (a * m) in Lean.",
+      "definitions": "T(n) filters odd prime p with p−1 dividing 4n and a coprime quotient. t(n) is its cardinality, D_k is the reduced Bernoulli denominator, and F(d) is the least positive even index with denominator d.",
+      "hypotheses": "Both assertions range over positive a and m. The first assumes the least index 4a and equal denominators. The second assumes changed denominators. Both fix d by the denominator at 4a.",
+      "reviewer": "site-review-8u21QXzAh-WjpL5M7upHx6pUNMwpQZS8MuC22k7QdF4",
+      "scope": "McKean posed both general clauses in the original conjecture. The fixed later TrureTuring theorem is a disproof of this conjunction and is attributed as a subsequent solution.",
+      "source_statement": "Stephen McKean, Toda primes, arXiv:2511.19744v1, 24 November 2025, §5.1, Conjecture 5.6(i)–(ii), printed and PDF page 8. Definition 1.1 is on page 1 and Notation 5.5 directly precedes the conjecture."
+    },
+    "dependencies": "Target.lean imports Mathlib for natural arithmetic, primality, finsets and rational Bernoulli numbers. Solution.lean uses the fixed external declaration.",
+    "domains": "Definition 1.1 gives the Toda-prime definition for integer inputs. In the positive even Bernoulli index context of Notation 5.5, the inputs of T and t in the conjecture are positive. Lean uses guarded naturals.",
+    "nonvacuity": "The fixed first refutation uses a=23 and m=47 with both first-clause premises. McKean’s tightness example a=5 and m=11 gives an instance of the second-clause premise.",
+    "preparer": "site-publication-7b0c2ffedc4fbab643515ec951608ca1c074d3e7",
+    "reviewer": "site-review-8u21QXzAh-WjpL5M7upHx6pUNMwpQZS8MuC22k7QdF4",
+    "source_sha256": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6",
+    "target_digest": "b0e23d1b71382c8b45c75ac6240b09ec5bbc0afe09e617741020efcef0000860"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "§5.1, Conjecture 5.6(i)–(ii) and Notation 5.5, printed and PDF p. 8. Definition 1.1, §1, printed and PDF p. 1, defines Toda primes.",
+    "path": "README.md",
+    "prior_credit": "McKean posed both assertions in v1 and gave special cases of (i) in Proposition 5.4. The linked fixed TrureTuring declaration refutes the full conjunction, and refutedClauses records separate refutations of (i) and (ii).",
+    "revision": "7b0c2ffedc4fbab643515ec951608ca1c074d3e7",
+    "sha256": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6"
+  },
+  "source_digest": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6",
+  "sources": {
+    "README.md": {
+      "sha256": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Odd primes satisfying McKean's divisibility and coprimality conditions. -/\ndef McKeanTodaPrimes.todaPrimes (n : ℕ) : Finset ℕ :=\n  (Finset.range (4 * n + 2)).filter fun p =>\n    p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))\n\ndef McKeanTodaPrimes.t (n : ℕ) : ℕ := (McKeanTodaPrimes.todaPrimes n).card\n\ndef McKeanTodaPrimes.bernDen (k : ℕ) : ℕ := (bernoulli k).den\n\n/-- In part (i), no smaller positive even index has the denominator at 4a. -/\ndef McKeanTodaPrimes.clauseI : Prop := ∀ a m : ℕ, 0 < a → 0 < m →\n  (∀ k, 0 < k → Even k → k < 4 * a →\n    McKeanTodaPrimes.bernDen k ≠ McKeanTodaPrimes.bernDen (4 * a)) →\n  McKeanTodaPrimes.bernDen (4 * a * m) = McKeanTodaPrimes.bernDen (4 * a) →\n  McKeanTodaPrimes.todaPrimes (a * m) = McKeanTodaPrimes.todaPrimes a\n\ndef McKeanTodaPrimes.clauseII : Prop := ∀ a m : ℕ, 0 < a → 0 < m →\n  McKeanTodaPrimes.bernDen (4 * a * m) ≠ McKeanTodaPrimes.bernDen (4 * a) →\n  McKeanTodaPrimes.t a ≤ McKeanTodaPrimes.t (a * m)\n\n/-- Conjecture 5.6 in Stephen McKean's Toda primes, both parts. -/\ndef wishpool_target_prop : Prop :=\n  McKeanTodaPrimes.clauseI ∧ McKeanTodaPrimes.clauseII\n",
+    "state": "preparing",
+    "target_digest": "b0e23d1b71382c8b45c75ac6240b09ec5bbc0afe09e617741020efcef0000860"
+  },
+  "target_id": "proposition"
+}
