@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042215-F515-McKeanTodaPrimesBernoulliDenominators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$, and put $t(n)=|T(n)|$. For each positive even integer $k$, let $D_k$ be the denominator of the Bernoulli number $B_k$ in lowest terms. For a value $d$ attained by these denominators, put\n$$\nF(d)=\\min\\{k>0 : k\\text{ is even and }D_k=d\\}.\n$$\n\nThe conjecture asserts both of the following for all positive integers $a,m$ and every such $d$.\n\n(i) If $F(d)=4a$ and $D_{4am}=D_{4a}$, then $T(am)=T(a)$.\n\n(ii) If $D_{4am}\\ne D_{4a}=d$, then $t(am)\\ge t(a)$.",
+          "title": "McKean’s Conjecture 5.6 on Toda primes and Bernoulli denominators",
+          "value": "The conjecture tests whether Bernoulli denominator data can control Toda-prime sets under multiplication. McKean connects these assertions to lower bounds for the number of Toda primes."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $T(n)$ 为满足 $p-1\\mid 4n$ 且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$ 的奇素数 $p$ 的集合，令 $t(n)=|T(n)|$。对每个正偶数 $k$，记 $D_k$ 为伯努利数 $B_k$ 写成最简分数时的分母。对这些分母中出现的值 $d$，定义\n$$\nF(d)=\\min\\{k>0 \\mid k\\text{ 为偶数且 }D_k=d\\}.\n$$\n\n猜想断言，对任意正整数 $a,m$ 及任意这样的 $d$，以下两款都成立。\n\n(i) 若 $F(d)=4a$ 且 $D_{4am}=D_{4a}$，则 $T(am)=T(a)$。\n\n(ii) 若 $D_{4am}\\ne D_{4a}=d$，则 $t(am)\\ge t(a)$。",
+          "title": "Toda 素数与伯努利数分母的 McKean 猜想 5.6",
+          "value": "该猜想考察伯努利数的分母能否控制乘法下 Toda 素数集合的变化。McKean 将这两款断言与 Toda 素数个数的下界联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "§5.1, Conjecture 5.6(i)–(ii) and Notation 5.5, printed and PDF p. 8. Definition 1.1, §1, printed and PDF p. 1, defines Toda primes.",
+        "path": "README.md",
+        "prior_credit": "McKean posed both assertions in v1 and gave special cases of (i) in Proposition 5.4. The linked fixed TrureTuring declaration refutes the full conjunction, and refutedClauses records separate refutations of (i) and (ii).",
+        "revision": "7b0c2ffedc4fbab643515ec951608ca1c074d3e7",
+        "sha256": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6"
+      },
+      "state": "preparing",
+      "target_digest": "b0e23d1b71382c8b45c75ac6240b09ec5bbc0afe09e617741020efcef0000860"
+    }
+  }
 }
