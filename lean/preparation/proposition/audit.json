@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity guards keep both Bernoulli indices in the positive even domain of Notation 5.5. The first-index condition uses the strict comparison k<4a. At m=1 the unchanged denominator is automatic and the conclusion is reflexive.",
+      "clause": "5.6-i",
+      "conclusion": "The paper requires equality of the Toda-prime sets of am and a. The Lean conclusion equates those two finite sets using todaPrimes (a * m) and todaPrimes a.",
+      "definitions": "Definition 1.1 requires an odd prime p with p−1 dividing 4n and with the quotient coprime to p. Such p satisfies p<4n+2 for positive n, so the finite range is exhaustive. Notation 5.5 gives the first positive even index, and bernDen takes the reduced rational denominator.",
+      "dependencies": "Mathlib supplies natural arithmetic, primality, finite sets, Nat.Coprime and the rational denominator of bernoulli. Divisibility by the positive integer p−1 makes the natural quotient exact. The denominator prime product is a source characterization.",
+      "hypotheses": "The positive even index 4a attains D_{4a}. Excluding each smaller positive even k with this denominator is equivalent to F(D_{4a})=4a. The next premise asserts precisely D_{4am}=D_{4a}.",
+      "nonvacuity": "The fixed refuteI declaration uses a=23 and m=47. Its application at those positive indices supplies both the first-occurrence and the unchanged-denominator premises, so the hypotheses are jointly attainable.",
+      "quantifiers": "The statement ranges over positive integers a and m and over attained Bernoulli denominators d. The first-index premise forces a>0 and d=D_{4a}. Universal quantification over positive natural a and m with this substitution expresses the same assertion.",
+      "scope_and_credit": "McKean posed the universal assertion in v1 §5.1. Proposition 5.4 and the opening of §5.2 describe special cases. The fixed TrureTuring refutedClauses declaration separately refutes this universal assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two positivity guards enforce the positive index domain. At m=1 the indices coincide and the changed-denominator premise is false. The inequality permits equality, as in the example directly after the conjecture.",
+      "clause": "5.6-ii",
+      "conclusion": "The original t(am)≥t(a) requires the count after multiplication to be at least the original count. Lean writes the same inequality as t a ≤ t (a * m).",
+      "definitions": "The denominator is that of the reduced rational Bernoulli number at the specified index. The count t is the cardinality of the Toda-prime set from Definition 1.1, represented by the exhaustive filtered range p<4n+2.",
+      "dependencies": "Mathlib supplies bernoulli and its rational denominator, the natural arithmetic used by the Toda-prime filter and finite-set cardinality. The comparison depends on the values at indices 4a and 4am.",
+      "hypotheses": "The chained condition consists of the inequality D_{4am}≠D_{4a} and the equality D_{4a}=d. For each a the latter fixes d. The Lean premise therefore compares exactly the two denominators by inequality.",
+      "nonvacuity": "On page 8 the paper takes a=5 and m=11 and exhibits D_{220}=7590 and D_{20}=330. Their inequality gives an explicit example satisfying the antecedent.",
+      "quantifiers": "The §5.1 comparison uses positive even Bernoulli indices 4a and 4am, so a and m are positive integers. The guards enforce this domain. The equality D_{4a}=d makes the denominator d unique and automatically attained.",
+      "scope_and_credit": "McKean posed the full inequality in v1 and described a tightness example and a conditional special case. The fixed TrureTuring refutedClauses declaration later refutes the full inequality on its own.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab2e6cb5e635b9fad62ec7cd5428e0454b95ce9ea957b8e542b43c33da01e353",
+  "repository": "lean4human/L4H-20261210-042215-F515-McKeanTodaPrimesBernoulliDenominators",
+  "reviewer_operation": "site-review-8u21QXzAh-WjpL5M7upHx6pUNMwpQZS8MuC22k7QdF4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes both clauses of Conjecture 5.6, the Toda-prime definition and count from Definition 1.1, and the Bernoulli denominators and first-index condition from Notation 5.5. The two exact clause excerpts map to clauseI and clauseII, and wishpool_target_prop conjoins them. Eliminating d is justified because each antecedent determines it as the denominator at 4a. The surrounding paper propositions and conditional routes concern particular cases or distinct problems and have their own coordinates.",
+  "source_digest": "ceba668f66625101ae269ce7aafcbe90e7d3b13b83390990aefec3095b16d5c6",
+  "target_id": "proposition"
+}
